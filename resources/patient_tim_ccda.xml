@@ -50,9 +50,8 @@
             <telecom value="mailto:newellhmp@gmail.com" />
             <patient>
                 <name use="L">
-                    <given>Brian</given>
-                    <given>C</given>
-                    <family>Newell</family>
+                    <given>Tim</given>
+                    <family>Peters</family>
                     <validTime>
                         <low nullFlavor="NA" />
                         <high nullFlavor="NA" />

@@ -58,6 +58,18 @@ dependencies = [
 
 [[package]]
 org = "ballerina"
+name = "data.xmldata"
+version = "1.4.2"
+dependencies = [
+	{org = "ballerina", name = "jballerina.java"},
+	{org = "ballerina", name = "lang.object"}
+]
+modules = [
+	{org = "ballerina", packageName = "data.xmldata", moduleName = "data.xmldata"}
+]
+
+[[package]]
+org = "ballerina"
 name = "file"
 version = "1.12.0"
 dependencies = [
@@ -69,8 +81,19 @@ dependencies = [
 
 [[package]]
 org = "ballerina"
+name = "ftp"
+version = "2.13.1"
+dependencies = [
+	{org = "ballerina", name = "io"},
+	{org = "ballerina", name = "jballerina.java"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerina", name = "task"}
+]
+
+[[package]]
+org = "ballerina"
 name = "http"
-version = "2.14.2"
+version = "2.14.3"
 dependencies = [
 	{org = "ballerina", name = "auth"},
 	{org = "ballerina", name = "cache"},
@@ -292,6 +315,15 @@ dependencies = [
 ]
 
 [[package]]
+org = "ballerinai"
+name = "observe"
+version = "0.0.0"
+dependencies = [
+	{org = "ballerina", name = "jballerina.java"},
+	{org = "ballerina", name = "observe"}
+]
+
+[[package]]
 org = "ballerinax"
 name = "health.base"
 version = "1.1.1"
@@ -303,6 +335,39 @@ dependencies = [
 	{org = "ballerina", name = "mime"},
 	{org = "ballerina", name = "time"},
 	{org = "ballerina", name = "uuid"}
+]
+
+[[package]]
+org = "ballerinax"
+name = "health.ccda.r3"
+version = "0.9.0"
+dependencies = [
+	{org = "ballerina", name = "data.xmldata"}
+]
+modules = [
+	{org = "ballerinax", packageName = "health.ccda.r3", moduleName = "health.ccda.r3"}
+]
+
+[[package]]
+org = "ballerinax"
+name = "health.clients.fhir"
+version = "3.0.0"
+dependencies = [
+	{org = "ballerina", name = "file"},
+	{org = "ballerina", name = "ftp"},
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "io"},
+	{org = "ballerina", name = "lang.runtime"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerina", name = "task"},
+	{org = "ballerina", name = "time"},
+	{org = "ballerina", name = "url"},
+	{org = "ballerina", name = "uuid"},
+	{org = "ballerinai", name = "observe"},
+	{org = "ballerinax", name = "health.base"}
+]
+modules = [
+	{org = "ballerinax", packageName = "health.clients.fhir", moduleName = "health.clients.fhir"}
 ]
 
 [[package]]
@@ -324,6 +389,19 @@ dependencies = [
 ]
 modules = [
 	{org = "ballerinax", packageName = "health.fhir.r4", moduleName = "health.fhir.r4"}
+]
+
+[[package]]
+org = "ballerinax"
+name = "health.fhir.r4.international401"
+version = "3.0.1"
+dependencies = [
+	{org = "ballerina", name = "constraint"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerinax", name = "health.fhir.r4"}
+]
+modules = [
+	{org = "ballerinax", packageName = "health.fhir.r4.international401", moduleName = "health.fhir.r4.international401"}
 ]
 
 [[package]]
@@ -356,14 +434,35 @@ modules = [
 ]
 
 [[package]]
+org = "ballerinax"
+name = "health.fhir.r4utils.fhirtoccda"
+version = "0.1.0"
+dependencies = [
+	{org = "ballerina", name = "data.xmldata"},
+	{org = "ballerina", name = "log"},
+	{org = "ballerina", name = "uuid"},
+	{org = "ballerinai", name = "observe"},
+	{org = "ballerinax", name = "health.fhir.r4"},
+	{org = "ballerinax", name = "health.fhir.r4.uscore501"}
+]
+modules = [
+	{org = "ballerinax", packageName = "health.fhir.r4utils.fhirtoccda", moduleName = "health.fhir.r4utils.fhirtoccda"}
+]
+
+[[package]]
 org = "sameerag"
 name = "working_with_ccda"
 version = "0.1.0"
 dependencies = [
+	{org = "ballerina", name = "data.xmldata"},
 	{org = "ballerina", name = "io"},
+	{org = "ballerinax", name = "health.ccda.r3"},
+	{org = "ballerinax", name = "health.clients.fhir"},
 	{org = "ballerinax", name = "health.fhir.r4"},
+	{org = "ballerinax", name = "health.fhir.r4.international401"},
 	{org = "ballerinax", name = "health.fhir.r4.uscore501"},
-	{org = "ballerinax", name = "health.fhir.r4utils.ccdatofhir"}
+	{org = "ballerinax", name = "health.fhir.r4utils.ccdatofhir"},
+	{org = "ballerinax", name = "health.fhir.r4utils.fhirtoccda"}
 ]
 modules = [
 	{org = "sameerag", packageName = "working_with_ccda", moduleName = "working_with_ccda"}
